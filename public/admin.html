@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#061b16"><title>إدارة المتجر | خالد حسن</title><link rel="stylesheet" href="/style.css"></head><body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">خ</span><span>خالد حسن<small>لوحة الإدارة</small></span></a><div class="top-actions"><a class="ghost" href="/">عرض المتجر</a><button id="logout" class="ghost">تسجيل خروج</button></div></header>
+<main class="wrap admin-wrap"><section id="adminLogin" class="glass admin-login"><span class="eyebrow">منطقة محمية</span><h1>دخول صاحب المتجر</h1><p class="muted">سجّل برقم خدمة العملاء الموثّق.</p><label>رقم الموبايل<input id="adminPhone" inputmode="tel" placeholder="رقم الأدمن"></label><button id="adminSend" class="primary full">إرسال كود الدخول</button><div id="adminVerifyArea" hidden><label>كود التحقق<input id="adminCode" inputmode="numeric" maxlength="6"></label><button id="adminVerify" class="primary full">دخول لوحة التحكم</button></div><p id="adminMsg" class="muted"></p></section>
+<div id="adminPanel" hidden>
+<section class="section-head"><div><span class="eyebrow">نظرة عامة</span><h1>إدارة المتجر</h1></div><div class="stats"><div class="glass stat"><b id="productStat">0</b><span>منتج</span></div><div class="glass stat"><b id="orderStat">0</b><span>طلب</span></div></div></section>
+<div class="admin-grid">
+<section class="glass panel"><h2 id="formTitle">إضافة منتج جديد</h2><form id="productForm">
+<input type="hidden" id="productId"><label>اسم المنتج<input id="pName" required placeholder="مثلاً جبنة بيضاء"></label>
+<label>القسم<select id="pCategory"><option>ألبان وأجبان</option><option>مخبوزات</option><option>خضروات وفواكه</option><option>منظفات</option><option>عصائر ومشروبات</option><option>مواد غذائية</option></select></label>
+<label>السعر بالجنيه<input id="pPrice" type="number" min="0.01" step="0.01" required></label>
+<label>نوع البيع<select id="pUnit"><option value="piece">بالقطعة</option><option value="kg">بالكيلو</option><option value="gram">بالجرام</option></select></label>
+<p class="hint" id="priceHint">سعر القطعة الواحدة.</p>
+<label>وصف المنتج<textarea id="pDescription"></textarea></label>
+<label>صورة المنتج — من المعرض أو الكاميرا<input id="pImage" type="file" accept="image/*" capture="environment"></label><div id="imagePreview" class="image-preview">معاينة الصورة</div>
+<div class="form-actions"><button class="primary" type="submit">حفظ المنتج</button><button class="secondary" type="button" id="resetForm">إلغاء</button></div><p id="productMsg" class="muted"></p></form></section>
+<section class="glass panel"><h2>المنتجات الحالية</h2><div id="adminProducts" class="admin-products"></div></section>
+</div>
+<section class="glass panel orders-panel"><div class="section-head"><div><span class="eyebrow">متابعة المبيعات</span><h2>الطلبات</h2></div><button id="refreshOrders" class="secondary">تحديث</button></div><div id="ordersList"></div></section>
+</div></main><div class="toast" id="toast"></div><script src="/admin.js"></script></body></html>
