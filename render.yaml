@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: khaled-hassan-store
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_PHONE
+        value: "01115248771"
+      - key: NODE_ENV
+        value: production
