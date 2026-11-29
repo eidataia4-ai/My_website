@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061b16"><title>خالد حسن | سوبر ماركت</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">خ</span><span>خالد حسن<small>سوبر ماركت</small></span></a>
+  <div class="top-actions"><button class="ghost" id="loginOpen">دخول / حسابي</button><button class="cart-btn" id="cartOpen">السلة <b id="cartCount">0</b></button></div>
+</header>
+<main class="wrap">
+  <section class="hero glass">
+    <div><span class="eyebrow">كل احتياجات البيت في مكان واحد</span><h1>جودة تختارها، <em>وسعر يريحك</em></h1><p>اطلب احتياجاتك بسهولة، وإحنا نوصلها لحد باب البيت.</p>
+      <div class="hero-actions"><a class="primary" href="#products">تسوق الآن</a><a class="secondary" href="https://wa.me/201115248771" target="_blank" rel="noreferrer">تواصل واتساب</a></div>
+    </div><div class="hero-orb"><span>طازة</span><strong>كل يوم</strong><small>خالد حسن</small></div>
+  </section>
+  <section class="section-head"><div><span class="eyebrow">اختار اللي تحتاجه</span><h2>أقسام المتجر</h2></div></section>
+  <nav class="categories" id="categories"></nav>
+  <section class="section-head" id="products"><div><span class="eyebrow">اختياراتنا ليك</span><h2>المنتجات</h2></div><input id="search" class="search" placeholder="ابحث عن منتج..."></section>
+  <div id="productGrid" class="product-grid"><div class="empty">جاري تحميل المنتجات...</div></div>
+</main>
+<footer><div><b>خالد حسن</b><span>سوبر ماركت — طلبك يوصل لحد عندك</span></div><a href="https://wa.me/201115248771" target="_blank" rel="noreferrer">واتساب خدمة العملاء: 01115248771</a><a href="/admin">دخول الإدارة</a></footer>
+
+<div class="overlay" id="weightModal"><div class="dialog glass"><button class="close" data-close="weightModal">×</button><h3 id="weightTitle">اختيار الكمية</h3><p class="muted">اكتب الوزن بالجرام أو المبلغ بالجنيه، والحساب هيتم تلقائيًا.</p>
+<label>الوزن بالجرام<input id="gramsInput" type="number" min="1" placeholder="مثلاً 250"></label><div class="or">أو</div><label>المبلغ بالجنيه<input id="amountInput" type="number" min="1" step="0.5" placeholder="مثلاً 15"></label><p id="weightPreview" class="preview">السعر والوزن هيظهروا هنا</p><button id="weightAdd" class="primary full">أضف للسلة</button></div></div>
+<div class="overlay" id="cartModal"><div class="dialog glass wide"><button class="close" data-close="cartModal">×</button><h3>سلة المشتريات</h3><div id="cartItems"></div><div class="total-row"><span>الإجمالي</span><b id="cartTotal">0.00 ج.م</b></div><div class="checkout-fields"><label>الاسم<input id="customerName" placeholder="اسمك بالكامل"></label><label>العنوان بالتفصيل<input id="address" placeholder="المنطقة والشارع ورقم المنزل"></label><label>ملاحظات<textarea id="notes" placeholder="أي تفاصيل إضافية"></textarea></label><label class="check"><input type="checkbox" id="waOptIn"> أوافق على استلام تحديثات طلبي عبر واتساب</label></div><button id="checkout" class="primary full">تأكيد الطلب</button><p id="checkoutMsg" class="muted"></p></div></div>
+<div class="overlay" id="loginModal"><div class="dialog glass"><button class="close" data-close="loginModal">×</button><h3>تسجيل الدخول برقم الهاتف</h3><p class="muted">هنبعتلك كود تحقق على موبايلك.</p><label>رقم الموبايل<input id="loginPhone" inputmode="tel" placeholder="01xxxxxxxxx"></label><button id="sendCode" class="primary full">إرسال كود التحقق</button><div id="verifyArea" hidden><label>كود التحقق<input id="loginCode" inputmode="numeric" maxlength="6" placeholder="000000"></label><button id="verifyCode" class="primary full">تأكيد الدخول</button></div><p id="loginMsg" class="muted"></p></div></div>
+<div class="toast" id="toast"></div>
+<script src="/app.js"></script>
+</body></html>
