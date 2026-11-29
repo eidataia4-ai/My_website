@@ -194,7 +194,7 @@ app.post("/api/admin/products", auth, admin, async (req,res) => {
   const {name,category,description="",price,sale_unit="piece",image_data=null} = req.body;
   if (!name?.trim() || !category?.trim() || !(Number(price)>0) || !["piece","kg","gram"].includes(sale_unit)) return res.status(400).json({error:"راجع بيانات المنتج"});
   if (image_data && (!String(image_data).startsWith("data:image/") || image_data.length > 5_500_000)) return res.status(400).json({error:"الصورة غير صالحة أو أكبر من 4 ميجابايت"});
-  const r = await pool.query("INSERT INTO products(name,category,description,price,sale_unit,image_data) VALUES($1,$2,$3,$4,$5,$6) RETURNING *",[name.trim(),category.trim(),description,image_data?String(image_data):null, Number(price),sale_unit]);
+  const r = await pool.query("INSERT INTO products(name,category,description,price,sale_unit,image_data) VALUES($1,$2,$3,$4,$5,$6) RETURNING *",[name.trim(),category.trim(),description,Number(price),sale_unit,image_data?String(image_data):null]);
   res.json(r.rows[0]);
 });
 app.put("/api/admin/products/:id", auth, admin, async (req,res) => {
