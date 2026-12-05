@@ -22,12 +22,12 @@ $("#sendCode").onclick=async()=>{const phone=$("#loginPhone").value;$("#loginMsg
 $("#verifyCode").onclick=async()=>{const phone=$("#loginPhone").value,code=$("#loginCode").value;const r=await fetch("/api/auth/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,code})});const d=await r.json();$("#loginMsg").textContent=d.error||"تم تسجيل الدخول";if(r.ok){currentUser=d.user;hide("loginModal");toast("أهلاً بيك في خالد حسن")}};
 async function submitOrder(channel){
  if(!cart.length){toast("السلة فارغة");return}
+ const waTab=channel==="whatsapp"?window.open("about:blank","_blank"):null;
  const me=await fetch("/api/auth/me");
- if(!me.ok){hide("cartModal");show("loginModal");toast("سجّل دخولك قبل تأكيد الطلب");return}
+ if(!me.ok){if(waTab&&!waTab.closed)waTab.close();hide("cartModal");show("loginModal");toast("سجّل دخولك قبل تأكيد الطلب");return}
  const name=$("#customerName").value.trim(),address=$("#address").value.trim();
  if(name.length<2||address.length<5){$("#checkoutMsg").textContent="اكتب اسمك وعنوان التوصيل بالتفصيل أولاً.";return}
  const payload={customerName:name,address,notes:$("#notes").value,whatsappOptIn:$("#waOptIn").checked,items:cart.map(x=>({productId:x.productId,quantity:x.quantity,grams:x.grams,amountEGP:x.unit==="weight"?x.amountEGP:undefined}))};
- const waTab=channel==="whatsapp"?window.open("about:blank","_blank"):null;
  const buttons=[$("#checkoutSite"),$("#checkoutWhatsApp")];buttons.forEach(x=>x.disabled=true);
  $("#checkoutMsg").textContent="جاري تسجيل الطلب...";
  try{
