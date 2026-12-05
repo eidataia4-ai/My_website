@@ -20,5 +20,32 @@ function changeQty(key,d){const x=cart.find(i=>i.key===key);if(!x)return;x.quant
 $("#cartOpen").onclick=()=>{renderCart();show("cartModal")};$("#loginOpen").onclick=()=>show("loginModal");$("#search").oninput=renderProducts;
 $("#sendCode").onclick=async()=>{const phone=$("#loginPhone").value;$("#loginMsg").textContent="جاري إرسال الكود...";const r=await fetch("/api/auth/send-code",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone})});const d=await r.json();$("#loginMsg").textContent=d.message||d.error||"";if(r.ok)$("#verifyArea").hidden=false};
 $("#verifyCode").onclick=async()=>{const phone=$("#loginPhone").value,code=$("#loginCode").value;const r=await fetch("/api/auth/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({phone,code})});const d=await r.json();$("#loginMsg").textContent=d.error||"تم تسجيل الدخول";if(r.ok){currentUser=d.user;hide("loginModal");toast("أهلاً بيك في خالد حسن")}};
-$("#checkout").onclick=async()=>{if(!cart.length){toast("السلة فارغة");return}const me=await fetch("/api/auth/me");if(!me.ok){hide("cartModal");show("loginModal");toast("سجّل دخولك قبل تأكيد الطلب");return}const payload={customerName:$("#customerName").value,address:$("#address").value,notes:$("#notes").value,whatsappOptIn:$("#waOptIn").checked,items:cart.map(x=>({productId:x.productId,quantity:x.quantity,grams:x.grams,amountEGP:x.unit==="weight"?x.amountEGP:undefined}))};$("#checkoutMsg").textContent="جاري تسجيل الطلب...";const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok){$("#checkoutMsg").textContent=d.error||"تعذر إتمام الطلب";return}cart=[];saveCart();$("#checkoutMsg").textContent="تم استلام طلبك بنجاح. رقم الطلب: "+d.orderNumber;toast("طلبك اتسجل بنجاح");setTimeout(()=>hide("cartModal"),3000)};
+async function submitOrder(channel){
+ if(!cart.length){toast("السلة فارغة");return}
+ const me=await fetch("/api/auth/me");
+ if(!me.ok){hide("cartModal");show("loginModal");toast("سجّل دخولك قبل تأكيد الطلب");return}
+ const name=$("#customerName").value.trim(),address=$("#address").value.trim();
+ if(name.length<2||address.length<5){$("#checkoutMsg").textContent="اكتب اسمك وعنوان التوصيل بالتفصيل أولاً.";return}
+ const payload={customerName:name,address,notes:$("#notes").value,whatsappOptIn:$("#waOptIn").checked,items:cart.map(x=>({productId:x.productId,quantity:x.quantity,grams:x.grams,amountEGP:x.unit==="weight"?x.amountEGP:undefined}))};
+ const waTab=channel==="whatsapp"?window.open("about:blank","_blank"):null;
+ const buttons=[$("#checkoutSite"),$("#checkoutWhatsApp")];buttons.forEach(x=>x.disabled=true);
+ $("#checkoutMsg").textContent="جاري تسجيل الطلب...";
+ try{
+  const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const d=await r.json();if(!r.ok)throw new Error(d.error||"تعذر إتمام الطلب");
+  const number=d.orderNumber;
+  const lines=cart.map(x=>"- "+x.name+" ("+(x.unit==="piece"?x.quantity+" قطعة":x.grams+" جرام")+") = "+money(x.lineTotal)).join("\n");
+  const message="طلب جديد - سوبر ماركت خالد حسن\nرقم الطلب: "+number+"\nالاسم: "+name+"\nهاتف العميل: "+(currentUser?.phone||"غير متاح")+"\nالعنوان: "+address+"\n\nالمنتجات:\n"+lines+"\n\nالإجمالي: "+money(d.total)+"\nملاحظات: "+($("#notes").value.trim()||"لا يوجد");
+  cart=[];saveCart();$("#checkoutMsg").textContent="تم إرسال طلبك بنجاح إلى المتجر. رقم الطلب: "+number;toast("تم إرسال الطلب بنجاح ✓");
+  if(channel==="whatsapp"){
+   const url="https://wa.me/201115248771?text="+encodeURIComponent(message);
+   if(waTab&&!waTab.closed)waTab.location.href=url;else window.open(url,"_blank","noopener");
+   $("#checkoutMsg").textContent+=" وتم تجهيز رسالة واتساب للمتجر؛ اضغط إرسال داخل واتساب.";
+  }
+  setTimeout(()=>hide("cartModal"),channel==="whatsapp"?6500:4000);
+ }catch(e){if(waTab&&!waTab.closed)waTab.close();$("#checkoutMsg").textContent=e.message||"حدث خطأ أثناء تسجيل الطلب."}
+ finally{buttons.forEach(x=>x.disabled=false)}
+}
+$("#checkoutSite").onclick=()=>submitOrder("site");
+$("#checkoutWhatsApp").onclick=()=>submitOrder("whatsapp");
 loadProducts();renderCart();
